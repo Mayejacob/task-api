@@ -33,6 +33,7 @@ import tools.jackson.databind.ObjectMapper;
 import java.util.List;
 import static org.springframework.security.config.Customizer.withDefaults;
 import static org.springframework.http.HttpMethod.POST;
+import com.mayeconcept.taskapi.security.SecurityErrors;
 
 @io.swagger.v3.oas.annotations.security.SecurityScheme(
         name = "bearerAuth",
@@ -107,37 +108,8 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain security(
             HttpSecurity http,
-            ObjectMapper mapper
+            SecurityErrors errors
     ) throws Exception {
-
-        AuthenticationEntryPoint unauthorized =
-                (request, response, exception) -> {
-
-                    String message =
-                            request.getHeader("Authorization") == null
-                                    ? "Please sign in to access this resource"
-                                    : "Invalid or expired access token";
-
-                    response.setStatus(401);
-
-                    response.setHeader(
-                            "WWW-Authenticate",
-                            "Bearer"
-                    );
-
-                    response.setContentType(
-                            MediaType.APPLICATION_JSON_VALUE
-                    );
-
-                    mapper.writeValue(
-                            response.getOutputStream(),
-                            ApiResponse.failed(
-                                    401,
-                                    message,
-                                    List.of()
-                            )
-                    );
-                };
 
         return http
 
@@ -171,12 +143,14 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
 
-                .exceptionHandling(errors ->
-                        errors.authenticationEntryPoint(unauthorized)
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(errors)
+                        .accessDeniedHandler(errors)
                 )
 
-                .oauth2ResourceServer(oauth -> oauth
-                        .authenticationEntryPoint(unauthorized)
+                .oauth2ResourceServer(o -> o
+                        .authenticationEntryPoint(errors)
+                        .accessDeniedHandler(errors)
                         .jwt(withDefaults())
                 )
 
