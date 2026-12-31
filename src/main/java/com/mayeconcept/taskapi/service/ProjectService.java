@@ -1,17 +1,17 @@
-package com.mayeconcept.taskapi.project.service;
+package com.mayeconcept.taskapi.service;
 
 import com.mayeconcept.taskapi.enums.ProjectStatus;
-import com.mayeconcept.taskapi.project.dto.request.CreateProjectRequest;
-import com.mayeconcept.taskapi.project.dto.response.ProjectResponse;
-import com.mayeconcept.taskapi.project.model.Project;
-import com.mayeconcept.taskapi.project.repository.ProjectRepository;
+import com.mayeconcept.taskapi.dto.request.CreateProjectRequest;
+import com.mayeconcept.taskapi.dto.response.ProjectResponse;
+import com.mayeconcept.taskapi.model.Project;
+import com.mayeconcept.taskapi.repository.ProjectRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.mayeconcept.taskapi.project.mapper.ProjectMapper;
+import com.mayeconcept.taskapi.mapper.ProjectMapper;
 
 import java.util.Locale;
 import java.util.Optional;

@@ -1,7 +1,7 @@
-package com.mayeconcept.taskapi.project.repository;
+package com.mayeconcept.taskapi.repository;
 
 import com.mayeconcept.taskapi.enums.ProjectStatus;
-import com.mayeconcept.taskapi.project.model.Project;
+import com.mayeconcept.taskapi.model.Project;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

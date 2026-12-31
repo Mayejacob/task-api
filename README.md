@@ -158,10 +158,10 @@ The [Maven build](pom.xml) uses Spring Boot 4.2.1, Spring MVC, Jakarta Validatio
 
 | Location | Responsibility |
 | --- | --- |
-| [project/controller](src/main/java/com/mayeconcept/taskapi/project/controller/) | HTTP routes, request binding and status codes |
-| [project/dto](src/main/java/com/mayeconcept/taskapi/project/dto/) and [mapper](src/main/java/com/mayeconcept/taskapi/project/mapper/) | Request and response records, entity conversion |
-| [project/service](src/main/java/com/mayeconcept/taskapi/project/service/) | Transactions, search predicates and paging |
-| [project/model](src/main/java/com/mayeconcept/taskapi/project/model/) and [repository](src/main/java/com/mayeconcept/taskapi/project/repository/) | Domain rules and PostgreSQL access |
+| [project/controller](src/main/java/com/mayeconcept/taskapi/controller/) | HTTP routes, request binding and status codes |
+| [project/dto](src/main/java/com/mayeconcept/taskapi/dto/) and [mapper](src/main/java/com/mayeconcept/taskapi/mapper/) | Request and response records, entity conversion |
+| [project/service](src/main/java/com/mayeconcept/taskapi/service/) | Transactions, search predicates and paging |
+| [project/model](src/main/java/com/mayeconcept/taskapi/model/) and [repository](src/main/java/com/mayeconcept/taskapi/repository/) | Domain rules and PostgreSQL access |
 | [common](src/main/java/com/mayeconcept/taskapi/common/) | Shared entity fields, API responses and exception handling |
 
 ## Troubleshooting

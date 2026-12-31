@@ -2,6 +2,8 @@ package com.mayeconcept.taskapi.common.exception;
 
 import com.mayeconcept.taskapi.common.response.ApiResponse;
 import com.mayeconcept.taskapi.common.response.ApiResponse.Issue;
+import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -56,5 +58,29 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> unexpected(Exception ex){
         logger.error("Unhandled request failure", ex);
         return ResponseEntity.internalServerError().body(ApiResponse.failed(500, "Internal server error",List.of()));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Void>> databseConflict(
+            DataIntegrityViolationException ex
+    ){
+        for (
+                Throwable cause = ex;
+                cause != null;
+                cause = cause.getCause()
+        ){
+            if(cause instanceof ConstraintViolationException violation
+                    && "uq_users_email".equals(violation.getConstraintName()
+            )){
+                return ResponseEntity.status(409).body(
+                        ApiResponse.failed(
+                                409,
+                                "Email already exists",
+                                List.of()
+                        )
+                );
+            }
+        }
+        return unexpected(ex);
     }
 }

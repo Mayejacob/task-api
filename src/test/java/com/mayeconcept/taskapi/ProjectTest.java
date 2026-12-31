@@ -1,7 +1,7 @@
-package com.mayeconcept.taskapi.project;
+package com.mayeconcept.taskapi;
 
 import com.mayeconcept.taskapi.enums.ProjectStatus;
-import com.mayeconcept.taskapi.project.model.Project;
+import com.mayeconcept.taskapi.model.Project;
 
 import org.junit.jupiter.api.Test;
 

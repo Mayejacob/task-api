@@ -1,8 +1,8 @@
-package com.mayeconcept.taskapi.project.mapper;
+package com.mayeconcept.taskapi.mapper;
 
-import com.mayeconcept.taskapi.project.dto.request.CreateProjectRequest;
-import com.mayeconcept.taskapi.project.dto.response.ProjectResponse;
-import com.mayeconcept.taskapi.project.model.Project;
+import com.mayeconcept.taskapi.dto.request.CreateProjectRequest;
+import com.mayeconcept.taskapi.dto.response.ProjectResponse;
+import com.mayeconcept.taskapi.model.Project;
 
 public final class ProjectMapper {
     private ProjectMapper() {

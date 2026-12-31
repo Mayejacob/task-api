@@ -1,4 +1,4 @@
-package com.mayeconcept.taskapi.project.model;
+package com.mayeconcept.taskapi.model;
 
 import com.mayeconcept.taskapi.common.persistence.BaseEntity;
 import com.mayeconcept.taskapi.enums.ProjectStatus;

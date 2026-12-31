@@ -1,8 +1,8 @@
-package com.mayeconcept.taskapi.project;
+package com.mayeconcept.taskapi;
 
 import com.mayeconcept.taskapi.enums.ProjectStatus;
-import com.mayeconcept.taskapi.project.model.Project;
-import com.mayeconcept.taskapi.project.repository.ProjectRepository;
+import com.mayeconcept.taskapi.model.Project;
+import com.mayeconcept.taskapi.repository.ProjectRepository;
 
 import jakarta.persistence.EntityManager;
 
@@ -14,10 +14,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.UUID;
+import org.springframework.test.context.ActiveProfiles;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+@ActiveProfiles("test")
 @Transactional
 class ProjectRepositoryTest {
 

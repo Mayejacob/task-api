@@ -1,4 +1,4 @@
-package com.mayeconcept.taskapi.project.dto.response;
+package com.mayeconcept.taskapi.dto.response;
 
 import com.mayeconcept.taskapi.enums.ProjectStatus;
 
